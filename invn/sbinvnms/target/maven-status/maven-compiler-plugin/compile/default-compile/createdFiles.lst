@@ -1,0 +1,13 @@
+com\abesamis\invnms\ProductMSApplication.class
+com\abesamis\invnms\serviceimpl\StockLevelServiceImpl.class
+com\abesamis\invnms\serviceimpl\ProductServiceImpl.class
+com\abesamis\invnms\controller\StockLevelController.class
+com\abesamis\invnms\serviceimpl\StatusServiceImpl.class
+com\abesamis\invnms\controller\CategoryController.class
+com\abesamis\invnms\serviceimpl\CategoryServiceImpl.class
+com\abesamis\invnms\controller\StatusController.class
+com\abesamis\invnms\serviceimpl\TypeServiceImpl.class
+com\abesamis\invnms\controller\ProductController.class
+com\abesamis\invnms\controller\TypeController.class
+com\abesamis\invnms\controller\WarehouseController.class
+com\abesamis\invnms\serviceimpl\WarehouseServiceImpl.class

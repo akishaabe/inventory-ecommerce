@@ -1,0 +1,41 @@
+services:
+  invndbsrvr:
+    image: mysql:8.0
+    container_name: mysql1
+    environment:
+      MYSQL_ROOT_PASSWORD: kkeomnyangz
+      MYSQL_DATABASE: invndb
+      MYSQL_USER: user
+      MYSQL_PASSWORD: kkeomnyangz
+    ports:
+      - "3306:3306"  # Changed host port to avoid conflict
+    volumes:
+      - ./db:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - invnnetwork
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  springboot-app:
+    build: .  # Uses your Dockerfile to build the Spring Boot image
+    image: invn
+    container_name: sbinvnsrvr
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://invndbsrvr:3306/invndb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: kkeomnyangz
+    ports:
+      - "8080:8080"
+    depends_on:
+      invndbsrvr:
+        condition: service_healthy
+    networks:
+      - invnnetwork
+
+networks:
+  invnnetwork:
+    driver: bridge

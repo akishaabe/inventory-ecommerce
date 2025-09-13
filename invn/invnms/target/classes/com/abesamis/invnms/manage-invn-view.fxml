@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" prefHeight="800.0" prefWidth="300.0" spacing="5.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.abesamis.invnms.ManageProductController">
+	<padding>
+		<Insets bottom="5.0" left="20.0" right="20.0" top="5.0" />
+	</padding>
+	<HBox prefHeight="100.0" prefWidth="200.0">
+		<children>
+			<ListView fx:id="lvproducts" onMouseClicked="#onAction">
+				<HBox.margin>
+					<Insets bottom="10.0" />
+				</HBox.margin>
+			</ListView>
+			<VBox prefHeight="200.0" prefWidth="100.0">
+				<children>
+					<Button fx:id="btnDelete" mnemonicParsing="false" onAction="#onDelete" text="Delete" >
+						<VBox.margin>
+							<Insets bottom="10.0" />
+						</VBox.margin>
+					</Button>
+					<Button fx:id="btnEdit" mnemonicParsing="false" onAction="#onEdit" text="Edit" >
+						<VBox.margin>
+							<Insets bottom="10.0" />
+						</VBox.margin>
+					</Button>
+					<Button fx:id="btnCreate" mnemonicParsing="false" onAction="#onCreate" text="Create" >
+						<VBox.margin>
+							<Insets bottom="10.0" />
+						</VBox.margin>
+					</Button>
+					<Button fx:id="btnClose" mnemonicParsing="false" onAction="#onClose" text="Close" >
+						<VBox.margin>
+							<Insets bottom="10.0" />
+						</VBox.margin>
+					</Button>
+				</children>
+				<HBox.margin>
+					<Insets left="10.0" />
+				</HBox.margin>
+			</VBox>
+		</children>
+	</HBox>
+	<HBox prefHeight="30.0" prefWidth="200.0">
+	<Label alignment="BASELINE_LEFT" prefWidth="80.0" text="Id">
+	<padding>
+	<Insets left="10.0" />
+	</padding>
+	</Label>
+	<TextField fx:id="txtId" editable="false" prefWidth="200.0" >
+	<HBox.margin>
+	<Insets />
+	</HBox.margin>
+	</TextField>
+	<padding>
+	<Insets top="10.0" />
+	</padding>
+	</HBox>
+	<HBox prefHeight="30.0" prefWidth="200.0">
+		<Label alignment="BASELINE_LEFT" prefWidth="80.0" text="Product">
+			<padding>
+				<Insets left="10.0" />
+			</padding>
+		</Label>
+		<TextField fx:id="txtProductname" editable="false" prefWidth="200.0" />
+		<padding>
+			<Insets top="10.0" />
+		</padding>
+	</HBox>
+	<HBox prefHeight="30.0" prefWidth="200.0">
+		<Label alignment="BASELINE_LEFT" prefWidth="80.0" text="Category">
+			<padding>
+				<Insets left="10.0" />
+			</padding>
+		</Label>
+		<StackPane prefHeight="150.0" prefWidth="200.0">
+			<children>
+				<ComboBox fx:id="cmbCategory" prefWidth="200.0" />
+				<TextField fx:id="txtCategoryName" editable="false" prefWidth="150.0"/>
+			</children>
+		</StackPane>
+		<padding>
+			<Insets top="10.0" />
+		</padding>
+	</HBox>
+	<HBox prefHeight="30.0" prefWidth="200.0">
+		<Label alignment="BASELINE_LEFT" prefWidth="80.0" text="Warehouse">
+			<padding>
+				<Insets left="10.0" />
+			</padding>
+		</Label>
+		<StackPane prefHeight="150.0" prefWidth="200.0">
+			<children>
+				<ComboBox fx:id="cmbWarehouse" prefWidth="200.0" />
+				<TextField fx:id="txtWarehouseName" editable="false" prefWidth="150.0"/>
+			</children>
+		</StackPane>
+		<padding>
+			<Insets top="10.0" />
+		</padding>
+	</HBox>
+	<HBox prefHeight="30.0" prefWidth="200.0">
+		<Label alignment="BASELINE_LEFT" prefWidth="80.0" text="Stock Level">
+			<padding>
+				<Insets left="10.0" />
+			</padding>
+		</Label>
+		<StackPane prefHeight="150.0" prefWidth="200.0">
+			<children>
+				<ComboBox fx:id="cmbStockLevel" prefWidth="200.0" />
+				<TextField fx:id="txtStockLevelName" editable="false" prefWidth="150.0"/>
+			</children>
+		</StackPane>
+		<padding>
+			<Insets top="10.0" />
+		</padding>
+	</HBox>
+	<HBox prefHeight="30.0" prefWidth="200.0">
+		<Label alignment="BASELINE_LEFT" prefWidth="80.0" text="Type">
+			<padding>
+				<Insets left="10.0" />
+			</padding>
+		</Label>
+		<StackPane prefHeight="150.0" prefWidth="200.0">
+			<children>
+				<ComboBox fx:id="cmbType" prefWidth="200.0" />
+				<TextField fx:id="txtTypeName" editable="false" prefWidth="150.0"/>
+			</children>
+		</StackPane>
+		<padding>
+			<Insets top="10.0" />
+		</padding>
+	</HBox>
+	<HBox prefHeight="30.0" prefWidth="200.0">
+		<Label alignment="BASELINE_LEFT" prefWidth="80.0" text="Status">
+			<padding>
+				<Insets left="10.0" />
+			</padding>
+		</Label>
+		<StackPane prefHeight="150.0" prefWidth="200.0">
+			<children>
+				<ComboBox fx:id="cmbStatus" prefWidth="200.0" />
+				<TextField fx:id="txtStatusName" editable="false" prefWidth="150.0"/>
+			</children>
+		</StackPane>
+		<padding>
+			<Insets top="10.0" />
+		</padding>
+	</HBox>
+	<HBox prefHeight="30.0" prefWidth="200.0">
+		<Label alignment="BASELINE_LEFT" prefWidth="80.0" text="Price">
+			<padding>
+				<Insets left="10.0" />
+			</padding>
+		</Label>
+		<TextField fx:id="txtPrice" editable="false" prefWidth="200.0" />
+		<padding>
+			<Insets top="10.0" />
+		</padding>
+	</HBox>
+</VBox>

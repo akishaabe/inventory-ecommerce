@@ -1,0 +1,8 @@
+package com.abesamis.invnms.model;
+import lombok.Data;
+
+@Data
+public class Category {
+	int id;
+	String name;
+}
